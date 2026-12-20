@@ -21,13 +21,13 @@ def main() -> None:
     )
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-        os.makedirs(out_dir, exist_ok=True)
-        tmp_path = os.path.join(out_dir, "entry.txt.tmp")
-        final_path = os.path.join(out_dir, "entry.txt")
-        with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(ENTRY + "\n")
-        os.replace(tmp_path, final_path)
-        print(ENTRY)
+    os.makedirs(out_dir, exist_ok=True)
+    tmp_path = os.path.join(out_dir, "entry.txt.tmp")
+    final_path = os.path.join(out_dir, "entry.txt")
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(ENTRY + "\n")
+    os.replace(tmp_path, final_path)
+    print(ENTRY)
 
 
 if __name__ == "__main__":
